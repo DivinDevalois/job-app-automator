@@ -1,0 +1,15 @@
+# Environnement virtuel (très lourd et spécifique à ton PC)
+venv/
+__pycache__/
+*.pyc
+
+# Sécurité : NE JAMAIS PUSHER CES FICHIERS
+credentials.json
+.env
+
+# Docker
+.docker_data/
+
+# Divers
+.DS_Storecredentials.json
+venv/

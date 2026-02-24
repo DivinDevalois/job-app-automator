@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Ton API Python
+  fastapi-app:
+    build: .
+    container_name: job_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app  # Permet de modifier le code sans redémarrer le conteneur
+
+  # Ton assistant automatisation
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: job_n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Europe/Paris
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
